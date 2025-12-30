@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Student360 • AI Assistant</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    :root { --brand-primary:#2563eb; --brand-primary-700:#1d4ed8; --text-1:#0f172a; --text-2:#334155; --bg-1:#f8fafc; --bg-2:#ffffff; --border:#e5e7eb; }
+    * { font-family: 'Poppins', sans-serif; }
+    body { background: var(--bg-1); color: var(--text-1); }
+    .navbar-custom { background: rgba(255,255,255,0.9); backdrop-filter: blur(10px); border-bottom:1px solid var(--border); box-shadow:0 2px 16px rgba(2,6,23,0.06); }
+    .navbar-brand { color: var(--text-1) !important; font-weight:700; font-size:1.5rem; }
+    .navbar-nav .nav-link { color: var(--text-1) !important; font-weight:500; border-radius:8px; }
+    .navbar-nav .nav-link:hover, .navbar-nav .nav-link.active { color: var(--brand-primary) !important; background:#eff6ff; }
+    .primary-btn { background: var(--brand-primary); color:#fff; border:none; border-radius:8px; padding:10px 18px; font-weight:600; box-shadow:0 6px 14px rgba(37,99,235,0.25); }
+    .primary-btn:hover { background: var(--brand-primary-700); }
+    .card { border:1px solid var(--border); box-shadow:0 1px 2px rgba(2,6,23,0.04); }
+    .chat-box { height: 420px; overflow-y: auto; background: #fff; border:1px solid var(--border); border-radius: 10px; padding: 12px; }
+    .msg { margin: 8px 0; }
+    .msg.user { text-align: right; }
+  .bubble { display: inline-block; padding: 10px 12px; border-radius: 12px; max-width: 80%; white-space: pre-wrap; }
+    .bubble.user { background: #2563eb; color: #fff; border-bottom-right-radius: 4px; }
+    .bubble.ai { background: #f1f5f9; color: #0f172a; border-bottom-left-radius: 4px; }
+    .small-muted { color: var(--text-2); font-size: 0.9rem; }
+  .as-heading { font-weight: 700; }
+  .as-heading-line { font-weight: 700; margin-top: 6px; margin-bottom: 4px; }
+  .bubble.ai ul { margin: 0.25rem 0 0.5rem 1rem; }
+  </style>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const link = document.querySelector('a[href="assistant.html"]');
+      if (link) link.classList.add('active');
+    });
+  </script>
+  
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="home.html"><i class="fas fa-graduation-cap me-2"></i>Student360</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="home.html"><i class="fas fa-home me-1"></i>Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="resume.html"><i class="fas fa-file-alt me-1"></i>Resume</a></li>
+          <li class="nav-item"><a class="nav-link active" href="assistant.html"><i class="fas fa-robot me-1"></i>Assistant</a></li>
+          <li class="nav-item"><a class="nav-link" href="test.html"><i class="fas fa-clipboard-check me-1"></i>Test</a></li>
+          <li class="nav-item"><a class="nav-link" href="interview.html"><i class="fas fa-user-tie me-1"></i>Interview</a></li>
+          <li class="nav-item"><a class="nav-link" href="events.html"><i class="fas fa-calendar-alt me-1"></i>Events</a></li>
+          <li class="nav-item"><a class="nav-link" href="lostfound.html"><i class="fas fa-search me-1"></i>Lost & Found</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-4 py-md-5">
+    <nav class="breadcrumb-wrap mb-3" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="home.html">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Assistant</li>
+      </ol>
+    </nav>
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+      <h1 class="mb-0">AI Assistant</h1>
+      <a href="home.html" class="btn btn-outline-secondary"><i class="fas fa-home me-2"></i>Home</a>
+    </div>
+    <p class="small-muted">Upload a PDF/DOCX/TXT to build context. We'll condense it and use it as the assistant's system prompt. Then ask questions referencing that content.</p>
+
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="card p-3 p-md-4">
+          <div class="mb-3">
+            <label for="contextFile" class="form-label fw-semibold">Context File</label>
+            <input id="contextFile" type="file" class="form-control" accept=".pdf,.docx,.txt" />
+            <div class="form-text">Accepted: .pdf, .docx, .txt</div>
+          </div>
+          <div class="mb-3">
+            <label for="systemPrompt" class="form-label fw-semibold">System Prompt (auto-filled)</label>
+            <textarea id="systemPrompt" class="form-control" rows="8" placeholder="Upload a file to auto-generate a concise context, or paste your own..."></textarea>
+          </div>
+          <div class="d-flex gap-2">
+            <button id="prepareBtn" class="primary-btn"><i class="fas fa-wand-magic-sparkles me-2"></i>Prepare Context</button>
+            <button id="clearBtn" class="btn btn-outline-secondary">Clear</button>
+          </div>
+          <div id="prepError" class="alert alert-danger mt-3 d-none"></div>
+        </div>
+      </div>
+
+      <div class="col-lg-8">
+        <div class="card p-3 p-md-4">
+          <div class="chat-box" id="chatBox"></div>
+          <div class="mt-3 d-flex gap-2">
+            <input id="question" class="form-control" placeholder="Ask a question..." />
+            <button id="askBtn" class="primary-btn"><i class="fas fa-paper-plane me-2"></i>Ask</button>
+          </div>
+          <div id="askError" class="alert alert-danger mt-3 d-none"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <div class="small text-muted">© 2025 Campus360</div>
+      <div class="d-flex gap-3 small">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assistant.js"></script>
+</body>
+</html>

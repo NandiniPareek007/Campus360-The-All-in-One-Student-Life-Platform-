@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Student360 • Resume Analyzer</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    :root {
+      --brand-primary: #2563eb;
+      --brand-primary-700: #1d4ed8;
+      --text-1: #0f172a;
+      --text-2: #334155;
+      --bg-1: #f8fafc;
+      --bg-2: #ffffff;
+      --border: #e5e7eb;
+    }
+    * { font-family: 'Poppins', sans-serif; }
+    body { background: var(--bg-1); color: var(--text-1); }
+    .navbar-custom { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); box-shadow: 0 2px 16px rgba(2, 6, 23, 0.06); }
+    .navbar-brand { color: var(--text-1) !important; font-weight: 700; font-size: 1.5rem; }
+    .navbar-nav .nav-link { color: var(--text-1) !important; font-weight: 500; border-radius: 8px; }
+    .navbar-nav .nav-link:hover, .navbar-nav .nav-link.active { color: var(--brand-primary) !important; background: #eff6ff; }
+    .card { border: 1px solid var(--border); box-shadow: 0 1px 2px rgba(2,6,23,0.04); }
+    .section-title { font-weight: 700; letter-spacing: -0.2px; }
+    .primary-btn { background: var(--brand-primary); color: #fff; border: none; border-radius: 8px; padding: 10px 18px; font-weight: 600; box-shadow: 0 6px 14px rgba(37,99,235,0.25); }
+    .primary-btn:hover { background: var(--brand-primary-700); }
+    .muted { color: var(--text-2); }
+    .spinner-border.sm { width: 1.25rem; height: 1.25rem; border-width: .15em; }
+  </style>
+  <script>
+    // Mark Resume as active in the navbar once DOM is loaded
+    document.addEventListener('DOMContentLoaded', () => {
+      const link = document.querySelector('a[href="resume.html"]');
+      if (link) link.classList.add('active');
+    });
+  </script>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="home.html"><i class="fas fa-graduation-cap me-2"></i>Student360</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="home.html"><i class="fas fa-home me-1"></i>Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="resume.html"><i class="fas fa-file-alt me-1"></i>Resume</a></li>
+          <li class="nav-item"><a class="nav-link" href="assistant.html"><i class="fas fa-robot me-1"></i>Assistant</a></li>
+          <li class="nav-item"><a class="nav-link" href="test.html"><i class="fas fa-clipboard-check me-1"></i>Test</a></li>
+          <li class="nav-item"><a class="nav-link" href="interview.html"><i class="fas fa-user-tie me-1"></i>Interview</a></li>
+          <li class="nav-item"><a class="nav-link" href="events.html"><i class="fas fa-calendar-alt me-1"></i>Events</a></li>
+          <li class="nav-item"><a class="nav-link" href="lostfound.html"><i class="fas fa-search me-1"></i>Lost & Found</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-5">
+    <nav class="breadcrumb-wrap mb-3" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="home.html">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Resume Analyzer</li>
+      </ol>
+    </nav>
+    <div class="page-hero mb-3">
+      <div>
+        <h1 class="section-title mb-1">Resume Analyzer</h1>
+        <p class="subtitle">AI-powered insights, ATS tips, and targeted recommendations</p>
+      </div>
+      <a href="home.html" class="btn btn-outline-secondary"><i class="fas fa-home me-2"></i>Home</a>
+    </div>
+    <p class="muted mb-4">Upload your resume (PDF or DOCX), optionally add a system prompt, and get an AI-powered analysis with a score, skill gaps, and suggested companies.</p>
+
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <div class="card p-3 p-md-4">
+          <div class="mb-3">
+            <label for="resumeFile" class="form-label fw-semibold">Resume File</label>
+            <input class="form-control" type="file" id="resumeFile" accept=".pdf,.docx" />
+            <div class="form-text">Accepted formats: .pdf, .docx</div>
+          </div>
+          <div class="mb-3">
+            <label for="targetRole" class="form-label fw-semibold">Target Role (optional)</label>
+            <input id="targetRole" class="form-control" placeholder="e.g., Backend Engineer, Data Scientist" />
+          </div>
+          <div class="mb-3">
+            <label for="jobDescription" class="form-label fw-semibold">Job Description (optional)</label>
+            <textarea id="jobDescription" class="form-control" rows="6" placeholder="Paste the JD here for more accurate scoring and gap analysis."></textarea>
+            <div class="form-text">Providing a JD improves accuracy substantially.</div>
+          </div>
+          <div class="mb-3">
+            <label for="systemPrompt" class="form-label fw-semibold">System Prompt (optional)</label>
+            <textarea id="systemPrompt" class="form-control" rows="5" placeholder="E.g., Focus on data science roles and ATS compliance."></textarea>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <button id="analyzeBtn" class="primary-btn" onclick="analyzeResume()">
+              <i class="fas fa-magnifying-glass-chart me-2"></i>Analyze Resume
+            </button>
+            <div id="loading" class="d-none align-items-center gap-2 text-primary">
+              <div class="spinner-border sm" role="status"></div>
+              <span>Analyzing…</span>
+            </div>
+          </div>
+          <div id="errorBox" class="alert alert-danger mt-3 d-none" role="alert"></div>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="row g-4">
+          <div class="col-12">
+            <div class="card p-3 p-md-4">
+              <h5 class="fw-semibold mb-3"><i class="fas fa-star-half-stroke me-2 text-warning"></i>Score</h5>
+              <div class="d-flex align-items-center gap-3">
+                <div class="display-5 fw-bold" id="score">—</div>
+                <div class="flex-grow-1">
+                  <div class="progress" role="progressbar" aria-label="Resume Score" aria-valuemin="0" aria-valuemax="100">
+                    <div id="scoreBar" class="progress-bar bg-primary" style="width: 0%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="card p-3 p-md-4 h-100">
+              <h5 class="fw-semibold mb-3"><i class="fas fa-angles-down me-2 text-info"></i>Skill Gaps</h5>
+              <ul id="gaps" class="mb-0 ps-3"></ul>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="card p-3 p-md-4 h-100">
+              <h5 class="fw-semibold mb-3"><i class="fas fa-building me-2 text-success"></i>Suggested Companies</h5>
+              <ul id="companies" class="mb-0 ps-3"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <div class="small text-muted">© 2025 Campus360</div>
+      <div class="d-flex gap-3 small">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="resume.js"></script>
+</body>
+</html>

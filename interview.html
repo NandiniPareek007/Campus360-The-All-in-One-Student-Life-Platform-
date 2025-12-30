@@ -1,0 +1,133 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Interviewer</title>
+  <!-- Font Awesome for icons used in navbar/buttons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body { background: #f5f7fb; }
+    .chat-box {
+      height: 60vh;
+      overflow-y: auto;
+      background: #fff;
+      border: 1px solid #e9ecef;
+      border-radius: .5rem;
+      padding: 1rem;
+    }
+    textarea.form-control {
+      min-height: 120px;
+      max-height: 40vh;
+      overflow-y: auto;
+    }
+    .chat-msg { margin-bottom: .75rem; }
+    .chat-msg .meta { font-size: .8rem; color: #6c757d; margin-bottom: .25rem; }
+    .chat-msg.ai { background: #f8f9fa; border-radius: 6px; padding: .5rem .75rem; }
+    .chat-msg.me { background: #e8f5e9; border-radius: 6px; padding: .5rem .75rem; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="home.html"><i class="fas fa-graduation-cap me-2"></i>Campus360</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="home.html"><i class="fas fa-home me-1"></i>Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="interview.html"><i class="fas fa-user-tie me-1"></i>Interview</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-4 py-md-5">
+    <nav class="breadcrumb-wrap mb-3" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="home.html">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">AI Interviewer</li>
+      </ol>
+    </nav>
+    <div class="page-hero mb-4">
+      <div>
+        <h1 class="mb-1">AI Interviewer</h1>
+        <p class="subtitle">Practice interviews with realistic scenarios and instant feedback</p>
+      </div>
+      <a class="btn btn-outline-secondary" href="home.html"><i class="fas fa-home me-2"></i>Home</a>
+    </div>
+
+    <form id="interview-start" class="mb-4">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label for="roleInput" class="form-label">Role</label>
+          <input id="roleInput" class="form-control" name="role" placeholder="e.g., Backend Engineer" />
+        </div>
+        <div class="col-md-3">
+          <label for="seniorityInput" class="form-label">Seniority</label>
+          <input id="seniorityInput" class="form-control" name="seniority" placeholder="e.g., Mid, Senior" />
+        </div>
+        <div class="col-md-3">
+          <label for="maxQuestionsInput" class="form-label">Max Questions</label>
+          <input id="maxQuestionsInput" class="form-control" name="maxQuestions" type="number" min="1" max="20" value="8" />
+        </div>
+      </div>
+      <div class="mb-3 mt-3">
+        <label for="jobDesc" class="form-label">Job Description (optional)</label>
+        <textarea id="jobDesc" class="form-control" name="jobDescription" rows="3" placeholder="Paste or summarize the JD to tailor questions..."></textarea>
+      </div>
+      <div class="mb-3">
+        <label for="resumeFile" class="form-label">Upload Resume (optional)</label>
+        <div class="input-group">
+          <input id="resumeFile" type="file" class="form-control" name="file" accept=".pdf,.docx,.txt" />
+          <button class="btn btn-outline-secondary" type="button" id="clearFileBtn" title="Clear file"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="form-text">Accepted: PDF, DOCX, or TXT.</div>
+      </div>
+      <button class="btn btn-primary" type="submit"><i class="fas fa-microphone me-2"></i>Start Interview</button>
+      <a class="btn btn-link" href="home.html">Home</a>
+    </form>
+
+  <div id="chat" class="chat-box"></div>
+
+    <form id="interview-reply" class="mt-3" style="display:none">
+      <div class="form-group">
+        <label>Your Answer</label>
+    <textarea class="form-control" name="answer" rows="3" required placeholder="Type your answer... (Ctrl+Enter to submit)"></textarea>
+    <small class="form-text text-muted">Tip: Press Ctrl+Enter to submit quickly.</small>
+      </div>
+      <button class="btn btn-success" type="submit">Submit Answer</button>
+    </form>
+  </div>
+
+  <!-- jQuery required by interview.js -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="interview.js"></script>
+  <script>
+    // Clear resume file input
+    document.addEventListener('DOMContentLoaded', function(){
+      const fileInput = document.getElementById('resumeFile');
+      const clearBtn = document.getElementById('clearFileBtn');
+      if (fileInput && clearBtn) {
+        clearBtn.addEventListener('click', function(){
+          fileInput.value = '';
+        });
+      }
+    });
+  </script>
+  <footer class="footer">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <div class="small text-muted">© 2025 Campus360</div>
+      <div class="d-flex gap-3 small">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

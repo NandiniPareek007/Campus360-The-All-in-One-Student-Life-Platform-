@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus360 Dashboard</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  
+</head>
+<body>
+  <!-- Professional Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#"><i class="fas fa-graduation-cap me-2"></i>Campus360</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="home.html"><i class="fas fa-home me-1"></i>Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="resume.html"><i class="fas fa-file-alt me-1"></i>Resume</a></li>
+          <li class="nav-item"><a class="nav-link" href="assistant.html"><i class="fas fa-robot me-1"></i>Assistant</a></li>
+          <li class="nav-item"><a class="nav-link" href="test.html"><i class="fas fa-clipboard-check me-1"></i>Test</a></li>
+          <li class="nav-item"><a class="nav-link" href="interview.html"><i class="fas fa-user-tie me-1"></i>Interview</a></li>
+          <li class="nav-item"><a class="nav-link" href="events.html"><i class="fas fa-calendar-alt me-1"></i>Events</a></li>
+          <li class="nav-item"><a class="nav-link" href="lostfound.html"><i class="fas fa-search me-1"></i>Lost & Found</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Professional Dashboard Content -->
+  <div class="container my-5">
+    <div class="page-hero home-hero text-center">
+      <div class="mx-auto" style="max-width: 820px;">
+        <h1 class="mb-2">
+          Campus360 Dashboard
+        </h1>
+  <p class="mb-0 lead">Comprehensive academic tools and resources for student success</p>
+      </div>
+    </div>
+
+    <div class="dashboard-grid">
+      <!-- Resume Analyzer Card -->
+      <div class="feature-card card border-0 shadow-lg">
+        <div class="card-body text-center p-4">
+          <div class="card-icon resume mx-auto">
+            <i class="fas fa-file-pdf"></i>
+          </div>
+          <h5 class="card-title">Resume Analyzer</h5>
+          <p class="card-text">Transform your resume with AI-powered insights, formatting suggestions, and industry-specific recommendations.</p>
+          <button id="resumeBtn" class="primary-btn">
+            <i class="fas fa-arrow-right me-2"></i>Access Resume Tools
+          </button>
+        </div>
+      </div>
+      
+      <!-- AI Assistant Card -->
+      <div class="feature-card card border-0 shadow-lg">
+        <div class="card-body text-center p-4">
+          <div class="card-icon assistant mx-auto">
+            <i class="fas fa-comment-dots"></i>
+          </div>
+          <h5 class="card-title">AI Assistant</h5>
+          <p class="card-text">Get instant answers, study help, and personalized guidance from your intelligent AI companion.</p>
+          <button id="assistantBtn" class="primary-btn">
+            <i class="fas fa-arrow-right me-2"></i>Start Conversation
+          </button>
+        </div>
+      </div>
+      
+      <!-- Test Generator Card -->
+      <div class="feature-card card border-0 shadow-lg">
+        <div class="card-body text-center p-4">
+          <div class="card-icon test mx-auto">
+            <i class="fas fa-clipboard-list"></i>
+          </div>
+          <h5 class="card-title">Test Generator</h5>
+          <p class="card-text">Create custom practice tests and quizzes tailored to your subjects and difficulty preferences.</p>
+          <button id="testBtn" class="primary-btn">
+            <i class="fas fa-arrow-right me-2"></i>Generate Test
+          </button>
+        </div>
+      </div>
+      
+      <!-- AI Interviewer Card -->
+      <div class="feature-card card border-0 shadow-lg">
+        <div class="card-body text-center p-4">
+          <div class="card-icon interview mx-auto">
+            <i class="fas fa-user-graduate"></i>
+          </div>
+          <h5 class="card-title">AI Interviewer</h5>
+          <p class="card-text">Practice interviews with realistic scenarios and receive detailed feedback to boost your confidence.</p>
+          <button id="interviewBtn" class="primary-btn">
+            <i class="fas fa-arrow-right me-2"></i>Begin Interview
+          </button>
+        </div>
+      </div>
+      
+      <!-- Events Manager Card -->
+      <div class="feature-card card border-0 shadow-lg">
+        <div class="card-body text-center p-4">
+          <div class="card-icon events mx-auto">
+            <i class="fas fa-calendar"></i>
+          </div>
+          <h5 class="card-title">Events Manager</h5>
+          <p class="card-text">Discover, track, and manage campus events, deadlines, and important academic dates.</p>
+          <button id="eventsBtn" type="button" class="primary-btn">
+            <i class="fas fa-arrow-right me-2"></i>Manage Events
+          </button>
+        </div>
+      </div>
+      
+      <!-- Lost & Found Card -->
+      <div class="feature-card card border-0 shadow-lg">
+        <div class="card-body text-center p-4">
+          <div class="card-icon lostfound mx-auto">
+            <i class="fas fa-search"></i>
+          </div>
+          <h5 class="card-title">Lost & Found</h5>
+          <p class="card-text">Report lost items or help others find their belongings with our smart campus tracking system.</p>
+          <button id="lostfoundBtn" class="primary-btn">
+            <i class="fas fa-arrow-right me-2"></i>Browse Items
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="text-center mt-5 pt-4">
+      <p class="mb-0" style="color: var(--text-2);">
+        © 2025 Student360 — Empowering Academic Excellence
+      </p>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="home.js"></script>
+  <script src="events-manager.js"></script>
+</body>
+</html>
